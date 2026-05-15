@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Exam Prep Bot</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+ 
+<!-- ── Header ─────────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" rx="8" fill="#4F46E5"/>
+        <path d="M7 9h14M7 14h10M7 19h12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>ExamBot</span>
+    </div>
+    <div class="score-display" id="score-display" style="display:none">
+      <span id="score-text">Score: 0 / 0</span>
+      <div class="progress-pill"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </div>
+</header>
+ 
+<!-- ── Main ───────────────────────────────────────────────── -->
+<main>
+ 
+  <!-- Setup Panel -->
+  <section class="panel" id="setup-panel">
+    <h1>Exam Prep Quiz</h1>
+    <p class="subtitle">Configure your quiz session and test your knowledge</p>
+ 
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <select id="subject">
+          {% for s in subjects %}<option>{{ s }}</option>{% endfor %}
+        </select>
+      </div>
+ 
+      <div class="form-group">
+        <label for="topic">Topic / Chapter</label>
+        <input type="text" id="topic" placeholder="e.g. Quadratic Equations, World War II…" />
+      </div>
+ 
+      <div class="form-group">
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          {% for d in difficulties %}<option>{{ d }}</option>{% endfor %}
+        </select>
+      </div>
+ 
+      <div class="form-group">
+        <label for="qtype">Question Type</label>
+        <select id="qtype">
+          {% for q in question_types %}<option>{{ q }}</option>{% endfor %}
+        </select>
+      </div>
+ 
+      <div class="form-group">
+        <label for="num">Number of Questions</label>
+        <input type="number" id="num" value="5" min="1" max="20" />
+      </div>
+    </div>
+ 
+    <button class="btn-primary" id="start-btn" onclick="startQuiz()">
+      Generate Quiz ›
+    </button>
+    <p class="error-msg" id="setup-error"></p>
+  </section>
+ 
+  <!-- Loading -->
+  <section class="panel hidden" id="loading-panel">
+    <div class="loader-wrap">
+      <div class="spinner"></div>
+      <p id="loading-text">Generating your quiz…</p>
+    </div>
+  </section>
+ 
+  <!-- Quiz Panel -->
+  <section class="panel hidden" id="quiz-panel">
+    <div class="quiz-header">
+      <div>
+        <p class="quiz-meta" id="quiz-meta"></p>
+        <h2 id="question-counter">Question 1 of 5</h2>
+      </div>
+      <button class="btn-ghost" onclick="resetQuiz()">New Quiz</button>
+    </div>
+ 
+    <div class="question-card" id="question-card">
+      <p class="question-text" id="question-text"></p>
+ 
+      <!-- Multiple Choice options -->
+      <div id="mc-options" class="options-list hidden"></div>
+ 
+      <!-- True/False buttons -->
+      <div id="tf-options" class="tf-buttons hidden">
+        <button class="tf-btn" onclick="submitAnswer('True')">True</button>
+        <button class="tf-btn" onclick="submitAnswer('False')">False</button>
+      </div>
+ 
+      <!-- Short Answer input -->
+      <div id="sa-options" class="hidden">
+        <textarea id="sa-input" rows="3" placeholder="Type your answer here…"></textarea>
+        <button class="btn-primary" onclick="submitShortAnswer()">Submit Answer</button>
+      </div>
+    </div>
+ 
+    <!-- Feedback card -->
+    <div class="feedback-card hidden" id="feedback-card">
+      <div class="feedback-header" id="feedback-header"></div>
+      <p id="feedback-text"></p>
+      <p id="encouragement-text" class="encouragement"></p>
+      <div class="feedback-actions">
+        <button class="btn-ghost small" onclick="showExplanation()">Full Explanation</button>
+        <button class="btn-primary small" id="next-btn" onclick="nextQuestion()">Next Question ›</button>
+      </div>
+      <div id="explanation-block" class="explanation hidden">
+        <div class="spinner small hidden" id="exp-spinner"></div>
+        <p id="explanation-text"></p>
+      </div>
+    </div>
+ 
+    <!-- Hint -->
+    <div class="hint-row">
+      <button class="btn-link" onclick="getHint()" id="hint-btn">💡 Get a hint</button>
+      <div class="hint-box hidden" id="hint-box"></div>
+    </div>
+  </section>
+ 
+  <!-- Results Panel -->
+  <section class="panel hidden" id="results-panel">
+    <div class="results-wrap">
+      <div class="trophy" id="trophy-icon">🎓</div>
+      <h2>Quiz Complete!</h2>
+      <p class="subtitle" id="results-subject"></p>
+ 
+      <div class="score-big">
+        <span id="final-score">0</span>
+        <span class="score-denom" id="final-denom">/ 0</span>
+      </div>
+      <p class="pct-label" id="pct-label"></p>
+ 
+      <div class="result-breakdown" id="result-breakdown"></div>
+ 
+      <div class="results-actions">
+        <button class="btn-primary" onclick="resetQuiz()">New Quiz</button>
+        <button class="btn-ghost" onclick="retryQuiz()">Retry Same Topic</button>
+      </div>
+    </div>
+  </section>
+ 
+</main>
+ 
+<script src="/static/js/app.js"></script>
+</body>
+</html>
