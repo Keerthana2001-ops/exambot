@@ -59,20 +59,12 @@
 ### Feedback & Explanation
 <!-- ![Feedback](docs/screenshots/feedback.png) -->
 *Correct/Incorrect verdict, constructive feedback, and full explanation.*
-![Feedback](docs/screenshots/feedback.png)
+
 ### Results Screen
 <!-- ![Results](docs/screenshots/results.png) -->
 *Final score, percentage, grade label, and per-question breakdown.*
 ![Results](docs/screenshots/results.png)
----
 
-> **How to add screenshots:**
-> 1. Create a folder: `quiz_bot/docs/screenshots/`
-> 2. Take screenshots while using the app (Windows: `Win + Shift + S`)
-> 3. Save them as `home.png`, `multiple_choice.png`, etc.
-> 4. Remove the `<!--` and `-->` comment tags around the `![...]` lines above
-
----
 
 ## 🛠 Tech Stack
 
